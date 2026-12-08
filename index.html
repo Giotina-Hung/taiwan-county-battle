@@ -583,9 +583,14 @@
       });
       svg.appendChild(neighborLayer);
 
-      // 2) Active clickable counties in this region
+      // 2) Active clickable counties in this region (draw enclaves/small cities last so they sit on top)
+      const TOP_LAYER_IDS = new Set([1, 2, 6, 14]);
+      const orderedCounties = [
+        ...region.counties.filter((id) => !TOP_LAYER_IDS.has(id)),
+        ...region.counties.filter((id) => TOP_LAYER_IDS.has(id)),
+      ];
       const activeLayer = createSvgEl('g');
-      region.counties.forEach((cid) => {
+      orderedCounties.forEach((cid) => {
         const c = COUNTIES[cid];
         const g = createSvgEl('g', {
           class: 'county-group',
